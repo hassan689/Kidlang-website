@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kidlang Editor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="editor-page">
+  <nav class="nav">
+    <a class="brand" href="index.html">Kidlang</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="editor.html" class="active">Editor</a>
+      <a href="docs.html">Docs</a>
+    </div>
+  </nav>
+
+  <div class="editor-layout">
+    <div class="panel editor-panel">
+      <div class="toolbar">
+        <span class="toolbar-title">kidlang editor</span>
+        <div class="toolbar-actions">
+          <select id="examples" onchange="loadExample(this.value)">
+            <option value="">Load example…</option>
+            <option value="hello">Hello world</option>
+            <option value="loop">Repeat loop</option>
+            <option value="function">Function</option>
+            <option value="ifelse">If / otherwise</option>
+            <option value="builtins">Built-in helpers</option>
+          </select>
+          <button class="btn-ghost" onclick="clearOutput()">Clear</button>
+          <button id="run-btn" class="btn-run" onclick="runCode()">Run ▸</button>
+        </div>
+      </div>
+      <textarea id="code">make score 0:
+repeat 5 times:
+    change score to score + 1:
+    say score:
+end</textarea>
+      <div class="hint">Tip: press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run.</div>
+    </div>
+
+    <div class="panel output-panel">
+      <div class="toolbar">
+        <span class="toolbar-title">output</span>
+        <span id="status" class="status"></span>
+      </div>
+      <div id="output" class="output"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/mode/simple.min.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kidlang - Programming That Reads Like English</title>
+  <meta name="description" content="Kidlang is a beginner-friendly programming language for kids, classrooms, and first-time coders. Try Kidlang live in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html" aria-label="Kidlang home"><span>kid</span>lang</a>
+    <div class="nav-links">
+      <a href="#language">Language</a>
+      <a href="#live-demo">Live Demo</a>
+      <a href="#syntax">Syntax</a>
+      <a href="docs.html">Docs</a>
+    </div>
+    <a class="btn btn-small" href="editor.html">Open Editor</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="pixel-field" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Programming language for young creators</p>
+          <h1>Write code that feels like giving instructions.</h1>
+          <p class="hero-text">Kidlang turns programming ideas into readable English-style commands, so beginners can learn variables, loops, events, graphics, and sound without fighting cryptic syntax first.</p>
+          <div class="hero-actions">
+            <a class="btn glitch-button" href="#live-demo"><span>run kidlang()</span></a>
+            <a class="btn btn-ghost" href="#language">See how it works</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>English-like</strong><span>syntax</span></div>
+            <div><strong>Live</strong><span>runner</span></div>
+            <div><strong>Games</strong><span>and sounds</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="window-bar">
+            <span></span><span></span><span></span>
+            <p>game.kid</p>
+          </div>
+          <pre><code>make score 0:
+make window 800 500 "My first game":
+    background "yellow":
+    make sprite player "player.png" at 400 300:
+        move with arrows:
+        speed 5:
+    end
+    when player hits ball:
+        play note "D4":
+        change score to score + 1:
+        say "Hit! score is":
+        say score:
+    end
+end</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="language">
+      <div class="container split-section">
+        <div>
+          <p class="eyebrow">What is Kidlang?</p>
+          <h2>A language built for the first win.</h2>
+        </div>
+        <div class="section-copy">
+          <p>Kidlang keeps the mental model simple: make things, change values, repeat actions, say output, and react when something happens. It is designed for learning logic before memorizing punctuation-heavy language rules.</p>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span>01</span>
+              <h3>Plain commands</h3>
+              <p><code>make</code>, <code>change</code>, <code>repeat</code>, and <code>say</code> read like classroom instructions.</p>
+            </article>
+            <article class="feature-card">
+              <span>02</span>
+              <h3>Creative output</h3>
+              <p>Students can print messages, play notes, and build small interactive game ideas.</p>
+            </article>
+            <article class="feature-card">
+              <span>03</span>
+              <h3>Real execution</h3>
+              <p>The playground sends Kidlang code to the backend runner and shows the real output on the page.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="live-demo">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Live working of Kidlang</p>
+          <h2>Try the language right here.</h2>
+          <p>Change the code, press run, and watch how Kidlang executes. The sample starts with variables, loops, and output.</p>
+        </div>
+
+        <div class="playground">
+          <div class="playground-header">
+            <div><span class="status-dot"></span><strong>Kidlang Playground</strong></div>
+            <button id="try-run-btn" class="btn btn-small" onclick="runTryCode()">Run Code</button>
+          </div>
+          <div class="playground-grid">
+            <div class="editor-pane">
+              <textarea id="try-code-textarea"></textarea>
+            </div>
+            <aside class="output-pane">
+              <div class="output-label">Console output</div>
+              <div id="try-code-console" class="try-code-output"><span class="success">Ready. Run the Kidlang program.</span></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="syntax">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2>Kidlang maps ideas to simple verbs.</h2>
+        </div>
+        <div class="syntax-grid">
+          <article class="syntax-card">
+            <p class="syntax-label">Create data</p>
+            <code>make score 0:</code>
+            <span>Stores a value using a readable variable declaration.</span>
+          </article>
+          <article class="syntax-card">
+            <p class="syntax-label">Change data</p>
+            <code>change score to score + 1:</code>
+            <span>Updates state without new symbols to memorize.</span>
+          </article>
+          <article class="syntax-card">
+            <p class="syntax-label">Repeat logic</p>
+            <code>repeat 5 times:</code>
+            <span>Introduces loops with wording kids already understand.</span>
+          </article>
+          <article class="syntax-card">
+            <p class="syntax-label">Show output</p>
+            <code>say "Score: " + score:</code>
+            <span>Prints messages and values to the console.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container cta-card">
+        <div>
+          <p class="eyebrow">Ready to build?</p>
+          <h2>Move from readable code to real projects.</h2>
+          <p>Open the full editor or read the docs to learn variables, loops, windows, sprites, collisions, and sound.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="editor.html">Open Kidlang Editor</a>
+          <a class="btn btn-ghost" href="docs.html">Read Docs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html"><span>kid</span>lang</a>
+      <p>Programming made readable for kids, classrooms, and first-time makers.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/mode/simple.min.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

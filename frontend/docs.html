@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kidlang Docs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="docs-page">
+  <nav class="nav">
+    <a class="brand" href="index.html">Kidlang</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="editor.html">Editor</a>
+      <a href="docs.html" class="active">Docs</a>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <nav class="sidebar">
+      <a href="#start">Getting started</a>
+      <a href="#say">Saying things</a>
+      <a href="#variables">Variables</a>
+      <a href="#math">Math &amp; text</a>
+      <a href="#loops">Loops</a>
+      <a href="#ifelse">If / otherwise</a>
+      <a href="#functions">Functions</a>
+      <a href="#builtins">Built-in helpers</a>
+      <a href="#sound">Sound</a>
+    </nav>
+
+    <main class="doc-content">
+      <section id="start">
+        <h2>Getting started</h2>
+        <p>Kidlang is a tiny language that reads like English. Every statement ends with a colon <code>:</code>, and comments start with <code>#</code>.</p>
+        <pre># this is a comment
+say "Hello from Kidlang!":</pre>
+        <p>Try any snippet on this page by pasting it into the <a href="editor.html">online editor</a>.</p>
+      </section>
+
+      <section id="say">
+        <h2>Saying things</h2>
+        <p>Use <code>say</code> to print a value to the screen.</p>
+        <pre>say "Welcome!":
+say 42:
+say 3 + 4:</pre>
+      </section>
+
+      <section id="variables">
+        <h2>Variables</h2>
+        <p>Create a value with <code>make</code>, and update it later with <code>change … to</code>.</p>
+        <pre>make score 0:
+make name "Ali":
+make pi 3.14:
+
+change score to 10:</pre>
+      </section>
+
+      <section id="math">
+        <h2>Math &amp; text</h2>
+        <p>Kidlang understands the usual operators: <code>+ - * / % **</code> and comparisons <code>== != &lt; &gt; &lt;= &gt;=</code>.</p>
+        <pre>say 10 + 5:
+say 10 / 2:
+say 2 ** 3:
+say "Hi, " + name:</pre>
+      </section>
+
+      <section id="loops">
+        <h2>Loops</h2>
+        <p>Repeat a block a fixed number of times with <code>repeat … times</code>.</p>
+        <pre>make score 0:
+repeat 5 times:
+    change score to score + 1:
+    say score:
+end</pre>
+        <p>Or keep going while a condition is true with <code>repeat while</code>.</p>
+        <pre>repeat while score > 0:
+    change score to score - 1:
+    say score:
+end</pre>
+      </section>
+
+      <section id="ifelse">
+        <h2>If / otherwise</h2>
+        <p>Make decisions with <code>if</code> and an optional <code>otherwise</code>.</p>
+        <pre>if score > 10:
+    say "big score!":
+otherwise:
+    say "keep going!":
+end</pre>
+      </section>
+
+      <section id="functions">
+        <h2>Functions</h2>
+        <p>Define a function with <code>to</code> … <code>with</code>, and return a value using <code>give back</code>.</p>
+        <pre>to add with a and b:
+    give back a + b:
+end
+
+say add(10, 20):</pre>
+      </section>
+
+      <section id="builtins">
+        <h2>Built-in helpers</h2>
+        <p>Kidlang ships with a few handy functions:</p>
+        <table class="doc-table">
+          <tr><th>Function</th><th>What it does</th></tr>
+          <tr><td><code>square(n)</code></td><td>n × n</td></tr>
+          <tr><td><code>cube(n)</code></td><td>n × n × n</td></tr>
+          <tr><td><code>half(n)</code></td><td>n ÷ 2</td></tr>
+          <tr><td><code>shout(text)</code></td><td>UPPERCASE the text</td></tr>
+          <tr><td><code>whisper(text)</code></td><td>lowercase the text</td></tr>
+          <tr><td><code>copy(text, n)</code></td><td>repeat text n times</td></tr>
+          <tr><td><code>pick(low, high)</code></td><td>random whole number in range</td></tr>
+          <tr><td><code>flip()</code></td><td>random "yes" or "no"</td></tr>
+        </table>
+        <pre>say square(4):
+say shout("hi"):
+say pick(1, 10):
+say flip():</pre>
+      </section>
+
+      <section id="sound">
+        <h2>Sound</h2>
+        <p>Play notes and beeps. (Sound runs on your own machine — it needs an audio device, so it may stay silent on a shared server.)</p>
+        <pre>say "Playing a little tune...":
+play note "C4":
+play note "E4":
+play note "G4":
+beep at 880 for 1 second:</pre>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
