@@ -1,0 +1,21 @@
+# Render Blueprint for the Kidlang FastAPI backend.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# The Kidlang interpreter is included as a git submodule at ./Kidlang
+# (from https://github.com/hassan689/my-language.git). Render checks out
+# submodules automatically as long as the submodule repo is public.
+services:
+  - type: web
+    name: kidlang-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Path to the Kidlang interpreter folder, relative to rootDir (backend).
+      # ../Kidlang resolves to the submodule at the repo root.
+      - key: KIDLANG_PATH
+        value: ../Kidlang
+      - key: PYTHON_VERSION
+        value: "3.12.4"

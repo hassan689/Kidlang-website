@@ -1,0 +1,13 @@
+# Netlify config for the Kidlang Vite + React frontend.
+# Set the site's "Base directory" to frontend-react in the Netlify UI
+# (or this file is read from that folder if base is set there).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback so /editor and /docs work on refresh (react-router).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

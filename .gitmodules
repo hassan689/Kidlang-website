@@ -1,0 +1,3 @@
+[submodule "Kidlang"]
+	path = Kidlang
+	url = https://github.com/hassan689/my-language.git
