@@ -616,6 +616,7 @@ h3 {
 
 .error {
   color: var(--danger);
+  white-space: pre-wrap;
 }
 
 .muted {

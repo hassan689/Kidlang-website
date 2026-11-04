@@ -5,7 +5,9 @@
   "type": "module",
   "description": "React frontend for the Kidlang language: landing page, online editor, and docs.",
   "scripts": {
+    "predev": "node scripts/sync-kidlang.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-kidlang.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },

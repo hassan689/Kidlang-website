@@ -43,16 +43,8 @@ export default function Editor() {
       setOutput({ kind: "ok", text });
       setStatus({ text: "done", kind: "ok" });
     } catch (err) {
-      if (err instanceof TypeError) {
-        setOutput({
-          kind: "error",
-          text: "Could not connect to the server. Is the backend running?",
-        });
-        setStatus({ text: "offline", kind: "error" });
-      } else {
-        setOutput({ kind: "error", text: err.message });
-        setStatus({ text: "error", kind: "error" });
-      }
+      setOutput({ kind: "error", text: err.message });
+      setStatus({ text: "error", kind: "error" });
     } finally {
       setRunning(false);
     }

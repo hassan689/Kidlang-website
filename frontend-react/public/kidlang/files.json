@@ -1,0 +1,17 @@
+[
+  "main.py",
+  "compiler/abstract_syntax_tree.py",
+  "compiler/interpreter/environment.py",
+  "compiler/interpreter/game.py",
+  "compiler/interpreter/interpreter.py",
+  "compiler/lexer/constants.py",
+  "compiler/lexer/lexer.py",
+  "compiler/parser/parser.py",
+  "compiler/parser/parser_error.py",
+  "compiler/semantic/analyzer.py",
+  "compiler/semantic/symbol_table.py",
+  "compiler/semantic/type_checker.py",
+  "compiler/stdlib/sound.py",
+  "compiler/token.py",
+  "compiler/transformer/optimizer.py"
+]

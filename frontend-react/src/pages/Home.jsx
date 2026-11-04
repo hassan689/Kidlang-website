@@ -35,18 +35,12 @@ export default function Home() {
 
   async function handleRun() {
     setRunning(true);
-    setOutput({ status: "loading", text: "Sending Kidlang code to the runner..." });
+    setOutput({ status: "loading", text: "Running your Kidlang code (the first run takes a few seconds to load)..." });
     try {
       const text = await runKidlang(code);
       setOutput({ status: "ok", text });
     } catch (err) {
-      const offline = err instanceof TypeError;
-      setOutput({
-        status: "error",
-        text: offline
-          ? "Could not connect to the Kidlang backend. Start the FastAPI server on localhost:8000, then try again."
-          : err.message,
-      });
+      setOutput({ status: "error", text: err.message });
     } finally {
       setRunning(false);
     }
